@@ -1,0 +1,10 @@
+# Streamlit Community Cloud entry point: app/streamlit_app.py
+pymupdf>=1.24
+bm25s>=0.2
+scikit-learn>=1.4
+numpy>=1.26
+pandas>=2.1
+pydantic>=2.6
+httpx>=0.27
+matplotlib>=3.8
+streamlit>=1.40

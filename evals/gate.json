@@ -1,0 +1,8 @@
+{
+  "_comment": "Minimum values for the CI retrieval eval (84-filing corpus, footnote ablation --quick --corpus used). Set ~5 points under the committed run, about one bootstrap standard error.",
+  "retrieval": {
+    "Hybrid + rewrite + numeric prior · routed": {"hit@5": 0.55, "mrr@10": 0.33},
+    "Hybrid + rewrite + numeric prior · oracle doc": {"hit@5": 0.64},
+    "BM25 + query rewrite · routed": {"hit@5": 0.37}
+  }
+}

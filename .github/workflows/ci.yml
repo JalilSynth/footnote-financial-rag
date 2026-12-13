@@ -1,0 +1,44 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - run: ruff check src tests
+      - run: pytest -q
+
+  retrieval-gate:
+    # Real retrieval eval on the 84 filings the questions use; fails the PR if Hit@5 regresses.
+    runs-on: ubuntu-latest
+    needs: tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e .
+      - uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: financebench-raw-v1
+      - run: footnote download
+      - run: footnote ingest
+      - run: footnote ablation --quick --corpus used --name ci_retrieval
+      - run: footnote gate reports/ci_retrieval.json evals/gate.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: retrieval-report
+          path: reports/ci_retrieval.*
